@@ -1,0 +1,23 @@
+{
+  "name": "play-skills",
+  "displayName": "Play Skills",
+  "description": "趣味技能集合：微信公众号文章生成器、算命系统、信息图生成器、bionic-memory等4个Skills。专注内容创作、娱乐工具、实验性功能。",
+  "version": "1.0.0",
+  "author": {
+    "name": "恐龙创新部",
+    "url": "https://github.com/konglong87"
+  },
+  "homepage": "https://github.com/konglong87/play_play",
+  "repository": "https://github.com/konglong87/play_play",
+  "license": "MIT",
+  "keywords": [
+    "wechat-article",
+    "fortune-teller",
+    "infographic",
+    "bionic-memory",
+    "content-creation",
+    "entertainment",
+    "skills"
+  ],
+  "skills": "./skills/"
+}

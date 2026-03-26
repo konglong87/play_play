@@ -1,0 +1,19 @@
+{
+  "name": "play-skills",
+  "owner": {
+    "name": "恐龙创新部",
+    "url": "https://github.com/konglong87"
+  },
+  "plugins": [
+    {
+      "name": "play-skills",
+      "description": "趣味技能集合 - 包含4个核心Skills：微信公众号文章自动生成(集成Exa AI强制优先联网搜索)、算命系统(融合紫微斗数、生辰八字、盲派、南北派四大派系)、信息图智能生成(8种风格+智能标题+横竖双版输出)、bionic-memory智能记忆系统。专注内容创作、娱乐工具、实验性功能。",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "恐龙创新部",
+        "url": "https://github.com/konglong87"
+      }
+    }
+  ]
+}
