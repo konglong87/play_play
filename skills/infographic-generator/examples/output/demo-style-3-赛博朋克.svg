@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00f5ff" flood-opacity="0.65"/>
+    </filter>
+    <filter id="glowMagenta" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ff00ff" flood-opacity="0.65"/>
+    </filter>
+    <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00ff88" flood-opacity="0.65"/>
+    </filter>
+    <filter id="glowYellow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ffee00" flood-opacity="0.65"/>
+    </filter>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#ff00ff"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'SF Mono', 'Fira Code', Menlo, monospace; }
+      .title { font-size: 48px; font-weight: 700; fill: #00f5ff; }
+      .subtitle { font-size: 22px; font-weight: 500; fill: #ff00ff; }
+      .card-title { font-size: 24px; font-weight: 600; fill: #e0e0e0; }
+      .card-text { font-size: 16px; font-weight: 400; fill: #a0a0a0; }
+      .number-large { font-size: 48px; font-weight: 700; fill: #00f5ff; }
+      .label { font-size: 14px; font-weight: 500; fill: #666666; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#0a0a0f"/>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00f5ff" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <text x="960" y="80" text-anchor="middle" class="title">人工智能基础概念</text>
+  <text x="960" y="118" text-anchor="middle" class="subtitle">从机器学习到深度学习</text>
+  <line x1="60" y1="130" x2="1860" y2="130" stroke="#00f5ff" stroke-width="1"/>
+  <rect x="60" y="170" width="573.3333333333334" height="200" rx="8" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1"/>
+  <rect x="60" y="170" width="6" height="200" rx="8" fill="#00f5ff"/>
+  <text x="593.3333333333334" y="210" text-anchor="middle" class="number-large">1</text>
+  <text x="90" y="220" class="card-title">机器学习</text>
+  <text x="90" y="260" class="card-text">让计算机从数据中学习规律，无需显式编程</text>
+  <rect x="673.3333333333334" y="170" width="573.3333333333334" height="200" rx="8" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1"/>
+  <rect x="673.3333333333334" y="170" width="6" height="200" rx="8" fill="#ff00ff"/>
+  <text x="1206.6666666666667" y="210" text-anchor="middle" class="number-large">2</text>
+  <text x="703.3333333333334" y="220" class="card-title">神经网络</text>
+  <text x="703.3333333333334" y="260" class="card-text">模拟生物神经元结构的计算模型</text>
+  <rect x="1286.6666666666667" y="170" width="573.3333333333334" height="200" rx="8" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1"/>
+  <rect x="1286.6666666666667" y="170" width="6" height="200" rx="8" fill="#00ff88"/>
+  <text x="1820" y="210" text-anchor="middle" class="number-large">3</text>
+  <text x="1316.6666666666667" y="220" class="card-title">深度学习</text>
+  <text x="1316.6666666666667" y="260" class="card-text">多层神经网络，自动学习特征表示</text>
+  <rect x="60" y="400" width="573.3333333333334" height="200" rx="8" fill="#1a1a2e" stroke="#00f5ff" stroke-width="1"/>
+  <rect x="60" y="400" width="6" height="200" rx="8" fill="#ffee00"/>
+  <text x="593.3333333333334" y="440" text-anchor="middle" class="number-large">4</text>
+  <text x="90" y="450" class="card-title">大语言模型</text>
+  <text x="90" y="490" class="card-text">基于Transformer架构的预训练模型</text>
+  <rect x="60" y="670" width="1800" height="100" rx="8" fill="rgba(0, 245, 255, 0.05)" stroke="#00f5ff" stroke-width="1"/>
+  <text x="960" y="730" text-anchor="middle" class="card-title">AI技术正在改变我们的工作和生活方式</text>
+</svg>

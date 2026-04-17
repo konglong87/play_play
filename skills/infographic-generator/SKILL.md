@@ -402,21 +402,40 @@ JSON配置可用于：
 **内部实现**（对用户透明）：
 
 1. **JSON配置生成**：Skill会自动生成结构化JSON配置
-2. **渲染引擎**：
-   - **主要方案**：Remotion（基于React的高质量渲染）
-   - **降级方案**：HTML+Puppeteer（当Remotion不可用时）
-3. **模板系统**：基于React组件的模板，支持动态配置
+2. **渲染引擎**（三级降级策略）：
+   - **主要方案**：SVG生成器（轻量、快速、矢量输出）
+   - **备选方案**：Remotion（基于React的高质量渲染）
+   - **降级方案**：HTML+Puppeteer（当其他方案不可用时）
+3. **模板系统**：
+   - SVG模板：8种专业风格，支持矢量编辑
+   - React组件模板：复杂动画效果
+   - HTML模板：兼容性保证
 4. **输出位置**：`infographic/{topic-slug}/` 目录
+
+**SVG生成器优势**（v2.0新增）：
+- ⚡ **极速渲染**：纯代码生成，无需浏览器
+- 🎨 **矢量输出**：SVG可编辑，无限缩放
+- 📐 **专业布局**：参考fireworks-tech-graph的布局算法
+- 🎯 **语义化样式**：8种完整设计风格
+- 💾 **轻量依赖**：仅需rsvg-convert导出PNG
 
 **文件结构**：
 ```
 infographic/{topic-slug}/
 ├── {topic-slug}.png          # 最终PNG图片
+├── {topic-slug}.svg          # SVG矢量文件（可选）
 ├── {topic-slug}.json         # JSON配置文件（可选）
 └── {topic-slug}-backup.png   # 备份文件（如重新生成）
 ```
 
 **性能优化**：
+- SVG生成器优先（毫秒级渲染）
 - 支持批量生成
 - 自动缓存模板配置
 - 异步渲染大尺寸图片
+
+**渲染优先级**：
+```
+用户请求 → SVG生成器 → Remotion → HTML+Puppeteer
+          (首选)      (备选)     (降级)
+```
