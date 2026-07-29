@@ -1,5 +1,6 @@
 const ValidationEngine = require('./lib/validation-engine');
 const BaziCalculator = require('./lib/bazi-calculator');
+const InputHandler = require('./lib/input-handler');
 const fs = require('fs');
 const path = require('path');
 
@@ -11,6 +12,7 @@ class EnhancedReportGenerator {
   constructor() {
     this.validationEngine = new ValidationEngine();
     this.baziCalculator = new BaziCalculator();
+    this.inputHandler = new InputHandler();
   }
 
   /**
@@ -23,16 +25,25 @@ class EnhancedReportGenerator {
 
     try {
       // 1. 计算八字基础数据
-      const birthDate = new Date(
-        userInput.birthDate.year,
-        userInput.birthDate.month - 1,
-        userInput.birthDate.day,
-        userInput.birthTime
-      );
+      // 真太阳时校正（与 FortuneTeller 主引擎保持一致）
+      const { year, month, day } = userInput.birthDate;
+      const rawHour = userInput.birthTime;
+      let adjHour = rawHour, adjMinute = 0, adjDay = day;
+      if (userInput.location) {
+        const lng = this.inputHandler.getChinaCityLongitude(userInput.location);
+        if (lng) {
+          const solarObj = new Date(year, month - 1, day);
+          const ts = this.inputHandler.trueSolarTime(lng, rawHour, 0, solarObj);
+          adjHour = ts.hour;
+          adjMinute = ts.minute;
+          adjDay = day + (ts.dayOffset || 0);
+        }
+      }
+      const birthDate = new Date(year, month - 1, adjDay, adjHour, adjMinute);
 
       const baziData = this.baziCalculator.calculateBazi(
         birthDate,
-        userInput.birthTime,
+        adjHour,
         userInput.gender
       );
 

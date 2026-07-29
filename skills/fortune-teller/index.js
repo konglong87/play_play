@@ -296,12 +296,13 @@ class FortuneTeller {
       );
     }
 
-    // 计算真太阳时
-    let trueSolarTime = { hour: birthTime, minute: 0 };
+    // 计算真太阳时（含经度差 + 均时差 EoT，处理跨日）
+    let trueSolarTime = { hour: birthTime, minute: 0, dayOffset: 0, diff: 0, eot: 0 };
     if (location) {
       const cityLongitude = this.inputHandler.getChinaCityLongitude(location);
       if (cityLongitude) {
-        trueSolarTime = this.inputHandler.trueSolarTime(cityLongitude, birthTime, 0);
+        const solarDateObj = new Date(solarDate.year, solarDate.month - 1, solarDate.day);
+        trueSolarTime = this.inputHandler.trueSolarTime(cityLongitude, birthTime, 0, solarDateObj);
       }
     }
 
@@ -324,17 +325,17 @@ class FortuneTeller {
    * 排盘计算
    */
   calculatePanpai(processedInput, gender) {
-    const { birthDateObj, trueSolarTime } = processedInput;
+    const { solarDate, trueSolarTime } = processedInput;
+    // 用真太阳时调整后的当地阳历 datetime 排盘（跨日由 dayOffset 处理，避免日柱错位）
+    const adjDay = solarDate.day + (trueSolarTime.dayOffset || 0);
+    const adjDate = new Date(solarDate.year, solarDate.month - 1, adjDay, trueSolarTime.hour, trueSolarTime.minute);
     const hour = trueSolarTime.hour;
 
-    // 八字排盘
-    const bazi = this.baziCalc.calculateBazi(birthDateObj, hour, gender);
-    bazi.dayun = this.baziCalc.calculateDayun(bazi.day, gender);
-    bazi.liunian = this.baziCalc.calculateLiunian(bazi.day, birthDateObj.getFullYear(), 20);
-    bazi.strength = this.baziCalc.calculateDayMasterStrength(bazi);
+    // 八字排盘（内部已算四柱、大运、流年、五行强弱）
+    const bazi = this.baziCalc.calculateBazi(adjDate, hour, gender);
 
-    // 紫微斗数排盘
-    const ziwei = this.ziweiCalc.calculateZiwei(birthDateObj, hour, gender);
+    // 紫微斗数排盘（同样使用修正后的时间）
+    const ziwei = this.ziweiCalc.calculateZiwei(adjDate, hour, gender);
 
     // 盲派分析
     const mengpai = this.mengpaiCalc.calculateMengpai(bazi);
@@ -630,11 +631,13 @@ Claude 会：
       };
     }
 
-    let trueSolarTime = { hour: birthTime, minute: 0 };
+    // 计算真太阳时（含经度差 + 均时差 EoT，处理跨日）
+    let trueSolarTime = { hour: birthTime, minute: 0, dayOffset: 0, diff: 0, eot: 0 };
     if (location) {
       const cityLongitude = this.inputHandler.getChinaCityLongitude(location);
       if (cityLongitude) {
-        trueSolarTime = this.inputHandler.trueSolarTime(cityLongitude, birthTime, 0);
+        const solarDateObj = new Date(solarDate.year, solarDate.month - 1, solarDate.day);
+        trueSolarTime = this.inputHandler.trueSolarTime(cityLongitude, birthTime, 0, solarDateObj);
       }
     }
 

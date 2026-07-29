@@ -7,7 +7,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "lunar-javascript": "^1.0.0"
+    "lunar-javascript": "^1.7.7"
   },
   "devDependencies": {
     "jest": "^30.3.0"

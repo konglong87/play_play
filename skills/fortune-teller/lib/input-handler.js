@@ -64,37 +64,58 @@ class InputHandler {
    * @param {number} longitude - 出生地经度
    * @param {number} hour - 北京时间小时
    * @param {number} minute - 分钟
+   * @param {Date} [date] - 出生阳历日期（用于计算均时差 EoT），可选
+   * @returns {Object} { hour, minute, dayOffset, diff, eot }
    */
-  trueSolarTime(longitude, hour, minute) {
-    // 北京时间（东经120度）为基准
+  trueSolarTime(longitude, hour, minute = 0, date = null) {
     const beijingLongitude = 120;
-    const diff = (longitude - beijingLongitude) * 4; // 每度4分钟
-    const totalMinutes = hour * 60 + minute + diff;
+    const diff = (longitude - beijingLongitude) * 4; // 平太阳时差（分钟），每度4分钟
+    let total = hour * 60 + minute + diff;
 
-    let adjustedHour = Math.floor(totalMinutes / 60);
-    let adjustedMinute = Math.round(totalMinutes % 60);
-
-    // 处理跨天情况
-    if (adjustedHour >= 24) {
-      adjustedHour -= 24;
-    } else if (adjustedHour < 0) {
-      adjustedHour += 24;
+    // 真太阳时方程（均时差 EoT）：地球公转椭圆导致，最大 ±16 分钟
+    let eot = 0;
+    if (date) {
+      eot = this.equationOfTime(date);
+      total += eot;
     }
 
-    // 处理分钟的进位或借位
+    let dayOffset = 0;
+    let adjustedHour = Math.floor(total / 60);
+    let adjustedMinute = Math.round(total % 60);
+
+    // 跨天处理（记录 dayOffset，避免简单 wrap 导致日柱错位）
+    while (adjustedHour >= 24) { adjustedHour -= 24; dayOffset++; }
+    while (adjustedHour < 0) { adjustedHour += 24; dayOffset--; }
+
     if (adjustedMinute >= 60) {
-      adjustedMinute -= 60;
-      adjustedHour += 1;
+      adjustedMinute -= 60; adjustedHour += 1;
+      if (adjustedHour >= 24) { adjustedHour -= 24; dayOffset++; }
     } else if (adjustedMinute < 0) {
-      adjustedMinute += 60;
-      adjustedHour -= 1;
+      adjustedMinute += 60; adjustedHour -= 1;
+      if (adjustedHour < 0) { adjustedHour += 24; dayOffset--; }
     }
 
     return {
       hour: adjustedHour,
       minute: adjustedMinute,
-      diff: diff
+      dayOffset,
+      diff: +diff.toFixed(2),
+      eot: +eot.toFixed(2)
     };
+  }
+
+  /**
+   * 真太阳时方程（均时差）近似，单位：分钟
+   * 经典 Spencer 近似：EoT ≈ 9.87·sin(2B) − 7.53·cos(B) − 1.5·sin(B)
+   * 其中 B = (360/365)·(N−81)°，N 为年内第几天（1月1日=1）
+   * 真太阳时 = 平太阳时 + EoT
+   */
+  equationOfTime(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const diffDays = Math.floor((date - start) / 86400000);
+    const N = diffDays; // day of year
+    const B = (2 * Math.PI / 365) * (N - 81);
+    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
   }
 
   /**
