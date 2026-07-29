@@ -94,6 +94,19 @@ version: 1.0.0
 - **南派 vs 北派**: 派系差异是否影响最终判断
 - **置信度评估**: 综合各派结论给出置信度
 
+### 4. 做功链路一致性验证（新增·核心）
+
+> 基于 `prompts/methodology.md` 与 `prompts/enhanced/zuogong-analysis.md`。
+
+- **做功路径一致性**：各派系（八字/盲派/紫微）是否识别出**同一个功神与做功对象**？
+  - 不一致 → 标记分歧，要求主Agent标注以哪条主线为准
+- **三层叠加合规性**：流年/大运推演是否遵循"原局→大运→流年"三重叠加，而非独立单层比对？
+  - 发现单层比对 → 标记不合规，要求重做步骤4
+- **通/堵判定合规性**：吉凶是否基于"做功结果"判定，而非"干支好坏"？
+  - 发现"七杀旺即判凶"等反做功主线逻辑 → 标记错误
+- **宾主归属正确性**：功神/做功对象的主宾位判断是否与日时柱（家里）/年月柱（家外）一致？
+- **调候优先级**：气候极端时，是否将调候判定置于做功之前？
+
 ## 工作流程
 
 ```dot
@@ -187,6 +200,31 @@ digraph validation_process {
       },
       "overall": "high/medium/low"
     },
+    "layer4_zuogong_consistency": {
+      "zuogong_path_consistency": {
+        "status": "pass/fail",
+        "same_gongshen": "各派系是否识别同一功神",
+        "same_target": "各派系是否识别同一做功对象",
+        "divergence": ["分歧点列表"]
+      },
+      "three_layer_compliance": {
+        "status": "pass/fail",
+        "issues": ["发现单层比对的流年/大运分析"]
+      },
+      "tongdu_compliance": {
+        "status": "pass/fail",
+        "issues": ["基于干支好坏而非做功结果判定吉凶的错误"]
+      },
+      "binzhu_correctness": {
+        "status": "pass/fail",
+        "issues": ["主宾位判断错误"]
+      },
+      "tiaohou_priority": {
+        "status": "pass/fail",
+        "issues": ["气候极端时未将调候置于做功之前"]
+      },
+      "overall": "pass/fail/partial"
+    },
     "confidence_assessment": {
       "overall_confidence": "high/medium/low",
       "score": 85,
@@ -216,6 +254,13 @@ digraph validation_process {
 - ✅ 差异可解释可调和
 - ✅ 核心结论高置信度
 - ✅ 边缘结论标注明确
+
+### 第四层：做功链路一致性验证
+- ✅ 各派系识别出同一个功神与做功对象
+- ✅ 流年/大运推演遵循三层叠加（非独立单层比对）
+- ✅ 吉凶基于"做功结果"判定（非干支好坏）
+- ✅ 宾主主宾位判断与日时/年月柱一致
+- ✅ 气候极端时调候优先于做功
 
 ## 注意事项
 
