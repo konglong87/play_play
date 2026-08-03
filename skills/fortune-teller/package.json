@@ -1,6 +1,6 @@
 {
   "name": "fortune-teller",
-  "version": "1.0.0",
+  "version": "2.6.0",
   "description": "算命综合推算系统，融合紫微斗数、生辰八字、盲派、南北派四大派系",
   "main": "index.js",
   "scripts": {
